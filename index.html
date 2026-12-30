@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>Webnet20 | دنیای فناوری</title>
+<meta name="description" content="وب‌نت ۲۰؛ تازه‌ترین مطالب فناوری، آموزش، تکنولوژی و دنیای دیجیتال">
+<style>
+:root {
+  --bg:#080d18;
+  --panel:#111b2c;
+  --panel2:#17243a;
+  --text:#edf4ff;
+  --muted:#91a4c0;
+  --cyan:#22d3ee;
+  --blue:#477bff;
+  --border:#253650;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Tahoma,Arial,sans-serif;line-height:1.9;
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{
+  position:sticky;top:0;z-index:10;
+  background:#080d18ed;backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  max-width:1200px;margin:auto;padding:14px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
+}
+.logo{font-size:23px;font-weight:bold;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+.menu{display:flex;gap:22px;color:var(--muted);font-size:14px}
+.menu a:hover{color:var(--cyan)}
+.container{max-width:1200px;margin:auto;padding:25px 20px}
+.hero{
+  padding:65px 35px;border:1px solid var(--border);
+  border-radius:22px;overflow:hidden;
+  background:radial-gradient(ellipse at 15% 20%,#164b6b 0,transparent 45%),
+  linear-gradient(135deg,#111d32,#090f1d);
+}
+.tag{color:var(--cyan);font-size:13px;letter-spacing:2px}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.5;margin:12px 0}
+.hero p{color:var(--muted);max-width:650px}
+.btn{
+  display:inline-block;border:0;border-radius:9px;
+  padding:10px 20px;background:linear-gradient(120deg,var(--blue),#087eae);
+  color:white;margin-top:12px;
+}
+.section-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:35px 0 18px;
+}
+.section-head h2{font-size:21px;margin:0}
+.section-head h2:before{
+  content:"";display:inline-block;width:5px;height:23px;
+  background:var(--cyan);margin-left:10px;vertical-align:middle;
+}
+.categories{display:flex;flex-wrap:wrap;gap:10px}
+.category{
+  padding:8px 17px;border:1px solid var(--border);
+  border-radius:30px;color:var(--muted);background:var(--panel);
+}
+.category.active,.category:hover{
+  background:#123e55;color:var(--cyan);border-color:var(--cyan);
+}
+.search{
+  width:100%;background:var(--panel);border:1px solid var(--border);
+  padding:13px 16px;border-radius:10px;color:white;margin-top:20px;
+  outline:none;
+}
+.grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:15px;padding:20px;transition:.2s;
+}
+.card:hover{transform:translateY(-4px);border-color:var(--cyan)}
+.card .symbol{
+  height:100px;border-radius:10px;
+  display:grid;place-items:center;font-size:43px;
+  background:linear-gradient(135deg,#142f50,#10283a);
+  margin-bottom:14px;
+}
+.card small{color:var(--cyan)}
+.card h3{font-size:18px;margin:8px 0}
+.card p{color:var(--muted);font-size:14px}
+.read{color:var(--cyan);font-size:13px}
+footer{
+  margin-top:60px;border-top:1px solid var(--border);
+  padding:30px 20px;text-align:center;color:var(--muted);
+}
+footer strong{color:var(--cyan)}
+.hidden{display:none!important}
+.panel{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:16px;padding:22px;margin-top:25px;
+}
+.field{
+  width:100%;background:#091322;color:white;
+  border:1px solid var(--border);padding:11px;
+  border-radius:8px;margin:7px 0 14px;outline:none;
+}
+textarea.field{min-height:110px;resize:vertical}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.danger{background:#9b303d}
+.secondary{background:#263950}
+#articleView{min-height:55vh}
+#articleView h1{font-size:30px}
+#articleBody{white-space:pre-wrap;color:#c3d1e5}
+@media(max-width:800px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .menu{gap:10px;font-size:12px}
+ .hero{padding:40px 22px}
+}
+@media(max-width:520px){
+ .grid{grid-template-columns:1fr}
+ .nav{flex-wrap:wrap}
+ .menu{width:100%;justify-content:space-between}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="#" class="logo">WEBNET<span>20</span></a>
+    <div class="menu">
+      <a href="#" onclick="showHome()">خانه</a>
+      <a href="#articles">مطالب</a>
+      <a href="#categories">دسته‌بندی‌ها</a>
+      <a href="#about">درباره ما</a>
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+
+<section id="homeView">
+  <div class="hero">
+    <div class="tag">WEBNET20 / DIGITAL WORLD</div>
+    <h1>به دنیای فناوری<br>خوش آمدید</h1>
+    <p>تازه‌ترین مطالب تکنولوژی، آموزش‌های دیجیتال، دنیای اینترنت و نوآوری را در وب‌نت ۲۰ دنبال کنید.</p>
+    <a href="#articles" class="btn">مشاهده مطالب</a>
+  </div>
+
+  <div class="section-head" id="categories">
+    <h2>دسته‌بندی مطالب</h2>
+  </div>
+  <div class="categories" id="categoryButtons"></div>
+
+  <input id="search" class="search"
+    placeholder="جست‌وجو در مطالب سایت..."
+    oninput="renderPosts()">
+
+  <div class="section-head" id="articles">
+    <h2>آخرین مطالب</h2>
+    <span class="tag" id="postCount"></span>
+  </div>
+  <div class="grid" id="posts"></div>
+</section>
+
+<section id="articleView" class="hidden">
+  <button class="btn secondary" onclick="showHome()">بازگشت به خانه</button>
+  <div class="panel">
+    <small class="tag" id="articleCategory"></small>
+    <h1 id="articleTitle"></h1>
+    <p id="articleDate" class="tag"></p>
+    <hr style="border-color:var(--border)">
+    <div id="articleBody"></div>
+  </div>
+</section>
+
+<section id="adminView" class="hidden">
+  <div class="panel">
+    <div class="tag">WEBNET20 / ADMIN PANEL</div>
+    <h2>مدیریت مطالب</h2>
+    <p style="color:var(--muted)">این نسخه آزمایشی است. مطالب در حافظه همین مرورگر ذخیره می‌شوند.</p>
+
+    <label>عنوان مطلب</label>
+    <input id="newTitle" class="field" placeholder="عنوان مطلب">
+
+    <label>دسته‌بندی</label>
+    <select id="newCategory" class="field">
+      <option>فناوری</option>
+      <option>آموزش</option>
+      <option>اینترنت</option>
+      <option>موبایل</option>
+      <option>هوش مصنوعی</option>
+      <option>اخبار</option>
+    </select>
+
+    <label>نماد مطلب (ایموجی)</label>
+    <input id="newSymbol" class="field" value="💻">
+
+    <label>خلاصه مطلب</label>
+    <input id="newSummary" class="field" placeholder="توضیح کوتاه">
+
+    <label>متن کامل مطلب</label>
+    <textarea id="newBody" class="field" placeholder="متن مطلب را وارد کنید..."></textarea>
+
+    <button class="btn" onclick="addPost()">انتشار مطلب</button>
+    <button class="btn secondary" onclick="showHome()">بازگشت به سایت</button>
+  </div>
+
+  <div class="panel">
+    <h3>مطالب ثبت‌شده</h3>
+    <div id="adminPosts"></div>
+  </div>
+</section>
+
+<section id="loginView" class="hidden">
+  <div class="panel" style="max-width:430px;margin:50px auto">
+    <h2>ورود مدیریت</h2>
+    <p style="color:var(--muted)">رمز عبور مدیریت را وارد کنید.</p>
+    <input id="adminPassword" class="field" type="password" placeholder="رمز عبور">
+    <button class="btn" onclick="login()">ورود</button>
+    <button class="btn secondary" onclick="showHome()">بازگشت</button>
+    <p id="loginError" style="color:#ff7272"></p>
+  </div>
+</section>
+
+<section id="about" style="margin-top:50px">
+  <div class="section-head"><h2>درباره Webnet20</h2></div>
+  <div class="panel">
+    <p>وب‌نت ۲۰؛ رسانه‌ای برای علاقه‌مندان به فناوری، اینترنت، آموزش و دنیای دیجیتال.</p>
+    <p class="tag">FARROKHI TECH</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>WEBNET20</strong>
+  <p>دنیای فناوری و اطلاعات دیجیتال</p>
+  <p>© 2026 Webnet20 - All Rights Reserved</p>
+  <a href="#" onclick="openLogin()" class="read">ورود مدیریت</a>
+</footer>
+
+<script>
+const KEY = "webnet20_posts_v1";
+
+const defaults = [
+ {id:1,title:"به وب‌نت ۲۰ خوش آمدید",category:"فناوری",symbol:"🌐",
+ summary:"شروع فعالیت رسانه دیجیتال Webnet20",
+ body:"به وب‌نت ۲۰ خوش آمدید. اینجا قرار است درباره فناوری، اینترنت، آموزش و دنیای دیجیتال مطالب مفید منتشر کنیم."},
+ {id:2,title:"هوش مصنوعی و آینده فناوری",category:"هوش مصنوعی",symbol:"🤖",
+ summary:"نگاهی به تحول دنیای هوش مصنوعی",
+ body:"هوش مصنوعی یکی از مهم‌ترین فناوری‌های دوران ماست و در زمینه‌های مختلف زندگی و کسب‌وکار کاربرد دارد."},
+ {id:3,title:"امنیت در دنیای اینترنت",category:"اینترنت",symbol:"🔐",
+ summary:"چگونه امنیت حساب‌های آنلاین خود را افزایش دهیم؟",
+ body:"استفاده از رمزهای عبور قوی، تأیید دومرحله‌ای و به‌روزرسانی نرم‌افزارها از اصول مهم امنیت دیجیتال است."}
+];
+
+function getPosts(){
+ try{
+  const data=localStorage.getItem(KEY);
+  return data ? JSON.parse(data) : defaults;
+ }catch(e){return defaults}
+}
+let posts=getPosts();
+let activeCategory="همه";
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(posts));
+}
+
+function categories(){
+ const names=["همه",...new Set(posts.map(p=>p.category))];
+ document.getElementById("categoryButtons").innerHTML=names.map(c=>
+ `<button class="category ${activeCategory===c?'active':''}" onclick="setCategory(${JSON.stringify(c)})">${c}</button>`
+ ).join("");
+}
+
+function setCategory(c){
+ activeCategory=c;
+ renderPosts();
+}
+
+function renderPosts(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const filtered=posts.filter(p=>
+ (activeCategory==="همه"||p.category===activeCategory)&&
+ (p.title+" "+p.summary+" "+p.body).toLowerCase().includes(q)
+ );
+ categories();
+ document.getElementById("postCount").textContent=filtered.length+" مطلب";
+ document.getElementById("posts").innerHTML=filtered.length?filtered.map(p=>`
+ <article class="card">
+ <div class="symbol">${escapeHTML(p.symbol)}</div>
+ <small>${escapeHTML(p.category)}</small>
+ <h3>${escapeHTML(p.title)}</h3>
+ <p>${escapeHTML(p.summary)}</p>
+ <a href="#" class="read" onclick="openPost(${Number(p.id)});return false">ادامه مطلب ←</a>
+ </article>`).join(""):'<p>مطلبی پیدا نشد.</p>';
+}
+
+function escapeHTML(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function hideViews(){
+ ["homeView","articleView","adminView","loginView"].forEach(id=>
+ document.getElementById(id).classList.add("hidden"));
+}
+
+function showHome(){
+ hideViews();
+ document.getElementById("homeView").classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+
+function openPost(id){
+ const p=posts.find(x=>x.id===id);
+ if(!p)return;
+ hideViews();
+ document.getElementById("articleView").classList.remove("hidden");
+ document.getElementById("articleTitle").textContent=p.title;
+ document.getElementById("articleCategory").textContent=p.category;
+ document.getElementById("articleDate").textContent="WEBNET20";
+ document.getElementById("articleBody").textContent=p.body;
+ window.scrollTo(0,0);
+}
+
+function openLogin(){
+ hideViews();
+ document.getElementById("loginView").classList.remove("hidden");
+ window.scrollTo(0,0);
+ return false;
+}
+
+function login(){
+ const password=document.getElementById("adminPassword").value;
+ // رمز آزمایشی؛ حتماً قبل از انتشار عمومی تغییر کند.
+ if(password==="Webnet20-2026"){
+  hideViews();
+  document.getElementById("adminView").classList.remove("hidden");
+  document.getElementById("adminPassword").value="";
+  renderAdmin();
+ }else{
+  document.getElementById("loginError").textContent="رمز عبور صحیح نیست.";
+ }
+}
+
+function addPost(){
+ const title=document.getElementById("newTitle").value.trim();
+ const summary=document.getElementById("newSummary").value.trim();
+ const body=document.getElementById("newBody").value.trim();
+ if(!title||!body){
+  alert("عنوان و متن مطلب را وارد کنید.");
+  return;
+ }
+ posts.unshift({
+  id:Date.now(),
+  title,
+  category:document.getElementById("newCategory").value,
+  symbol:document.getElementById("newSymbol").value.trim()||"📰",
+  summary:summary||"مطالب جدید در Webnet20",
+  body
+ });
+ save();
+ ["newTitle","newSummary","newBody"].forEach(id=>document.getElementById(id).value="");
+ renderAdmin();
+ renderPosts();
+ alert("مطلب در این مرورگر ذخیره شد.");
+}
+
+function deletePost(id){
+ if(!confirm("این مطلب حذف شود؟"))return;
+ posts=posts.filter(p=>p.id!==id);
+ save();
+ renderAdmin();
+ renderPosts();
+}
+
+function renderAdmin(){
+ document.getElementById("adminPosts").innerHTML=posts.map(p=>`
+ <div style="padding:12px;border-bottom:1px solid var(--border)">
+ <strong>${escapeHTML(p.title)}</strong>
+ <div class="admin-actions">
+ <button class="btn danger" onclick="deletePost(${Number(p.id)})">حذف مطلب</button>
+ </div></div>`).join("")||"هنوز مطلبی ثبت نشده است.";
+}
+
+renderPosts();
+</script>
+</body>
+</html>
