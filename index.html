@@ -1,398 +1,946 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d18">
-<title>Webnet20 | دنیای فناوری</title>
-<meta name="description" content="وب‌نت ۲۰؛ تازه‌ترین مطالب فناوری، آموزش، تکنولوژی و دنیای دیجیتال">
-<style>
-:root {
-  --bg:#080d18;
-  --panel:#111b2c;
-  --panel2:#17243a;
-  --text:#edf4ff;
-  --muted:#91a4c0;
-  --cyan:#22d3ee;
-  --blue:#477bff;
-  --border:#253650;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Tahoma,Arial,sans-serif;line-height:1.9;
-}
-a{color:inherit;text-decoration:none}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-header{
-  position:sticky;top:0;z-index:10;
-  background:#080d18ed;backdrop-filter:blur(15px);
-  border-bottom:1px solid var(--border);
-}
-.nav{
-  max-width:1200px;margin:auto;padding:14px 20px;
-  display:flex;align-items:center;justify-content:space-between;gap:15px;
-}
-.logo{font-size:23px;font-weight:bold;letter-spacing:1px}
-.logo span{color:var(--cyan)}
-.menu{display:flex;gap:22px;color:var(--muted);font-size:14px}
-.menu a:hover{color:var(--cyan)}
-.container{max-width:1200px;margin:auto;padding:25px 20px}
-.hero{
-  padding:65px 35px;border:1px solid var(--border);
-  border-radius:22px;overflow:hidden;
-  background:radial-gradient(ellipse at 15% 20%,#164b6b 0,transparent 45%),
-  linear-gradient(135deg,#111d32,#090f1d);
-}
-.tag{color:var(--cyan);font-size:13px;letter-spacing:2px}
-.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.5;margin:12px 0}
-.hero p{color:var(--muted);max-width:650px}
-.btn{
-  display:inline-block;border:0;border-radius:9px;
-  padding:10px 20px;background:linear-gradient(120deg,var(--blue),#087eae);
-  color:white;margin-top:12px;
-}
-.section-head{
-  display:flex;align-items:center;justify-content:space-between;
-  margin:35px 0 18px;
-}
-.section-head h2{font-size:21px;margin:0}
-.section-head h2:before{
-  content:"";display:inline-block;width:5px;height:23px;
-  background:var(--cyan);margin-left:10px;vertical-align:middle;
-}
-.categories{display:flex;flex-wrap:wrap;gap:10px}
-.category{
-  padding:8px 17px;border:1px solid var(--border);
-  border-radius:30px;color:var(--muted);background:var(--panel);
-}
-.category.active,.category:hover{
-  background:#123e55;color:var(--cyan);border-color:var(--cyan);
-}
-.search{
-  width:100%;background:var(--panel);border:1px solid var(--border);
-  padding:13px 16px;border-radius:10px;color:white;margin-top:20px;
-  outline:none;
-}
-.grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
-}
-.card{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:15px;padding:20px;transition:.2s;
-}
-.card:hover{transform:translateY(-4px);border-color:var(--cyan)}
-.card .symbol{
-  height:100px;border-radius:10px;
-  display:grid;place-items:center;font-size:43px;
-  background:linear-gradient(135deg,#142f50,#10283a);
-  margin-bottom:14px;
-}
-.card small{color:var(--cyan)}
-.card h3{font-size:18px;margin:8px 0}
-.card p{color:var(--muted);font-size:14px}
-.read{color:var(--cyan);font-size:13px}
-footer{
-  margin-top:60px;border-top:1px solid var(--border);
-  padding:30px 20px;text-align:center;color:var(--muted);
-}
-footer strong{color:var(--cyan)}
-.hidden{display:none!important}
-.panel{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:16px;padding:22px;margin-top:25px;
-}
-.field{
-  width:100%;background:#091322;color:white;
-  border:1px solid var(--border);padding:11px;
-  border-radius:8px;margin:7px 0 14px;outline:none;
-}
-textarea.field{min-height:110px;resize:vertical}
-.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
-.danger{background:#9b303d}
-.secondary{background:#263950}
-#articleView{min-height:55vh}
-#articleView h1{font-size:30px}
-#articleBody{white-space:pre-wrap;color:#c3d1e5}
-@media(max-width:800px){
- .grid{grid-template-columns:repeat(2,1fr)}
- .menu{gap:10px;font-size:12px}
- .hero{padding:40px 22px}
-}
-@media(max-width:520px){
- .grid{grid-template-columns:1fr}
- .nav{flex-wrap:wrap}
- .menu{width:100%;justify-content:space-between}
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وب‌نت ۲۰ (webnet20.ir) | دنیای کامپیوتر، اینترنت و هوش مصنوعی</title>
+    <!-- فونت وزیرمتن -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <!-- آیکون‌های FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* متغیرهای رنگ و تم */
+        :root {
+            --bg-color: #0b0f19;
+            --surface-color: #131b2f;
+            --text-color: #f1f5f9;
+            --text-muted: #94a3b8;
+            --primary: #3b82f6;
+            --accent: #06b6d4;
+            --nav-bg: rgba(11, 15, 25, 0.88);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f8fafc;
+            --surface-color: #ffffff;
+            --text-color: #0f172a;
+            --text-muted: #475569;
+            --primary: #2563eb;
+            --accent: #0891b2;
+            --nav-bg: rgba(248, 250, 252, 0.92);
+            --border-color: rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        /* نوار منو (Navbar) */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--text-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* منوی همبرگری (دسکتاپ و موبایل) */
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .drawer-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .side-drawer {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: 300px;
+            height: 100vh;
+            background: var(--surface-color);
+            border-left: 1px solid var(--border-color);
+            z-index: 2000;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .side-drawer.active {
+            right: 0;
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+
+        .drawer-header h3 {
+            font-size: 1.15rem;
+            color: var(--accent);
+        }
+
+        .close-drawer {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-drawer:hover {
+            color: #ef4444;
+        }
+
+        .drawer-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .drawer-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            border-radius: 10px;
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .drawer-menu a:hover {
+            background: rgba(6, 182, 212, 0.12);
+            color: var(--accent);
+        }
+
+        .drawer-menu a i {
+            width: 22px;
+            text-align: center;
+            color: var(--accent);
+        }
+
+        /* پنجره مودال درباره نویسنده */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(6px);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-box {
+            background: var(--surface-color);
+            border: 1px solid var(--accent);
+            border-radius: 20px;
+            max-width: 460px;
+            width: 100%;
+            padding: 35px 30px;
+            text-align: center;
+            position: relative;
+            transform: scale(0.9);
+            transition: 0.3s ease;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            color: #ef4444;
+        }
+
+        .author-avatar {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.3rem;
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(6, 182, 212, 0.35);
+        }
+
+        .modal-box h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+
+        .modal-box p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        /* اسلایدر اصلی */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 88vh;
+            min-height: 540px;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(11, 15, 25, 0.92), rgba(11, 15, 25, 0.65));
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            color: #fff;
+            transform: translateY(30px);
+            transition: transform 0.8s ease;
+        }
+
+        .slide.active .slide-content {
+            transform: translateY(0);
+        }
+
+        .slide-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(6, 182, 212, 0.2);
+            border: 1px solid var(--accent);
+            color: #67e8f9;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+
+        .slide-content h1 {
+            font-size: 2.9rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .slide-content p {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(6, 182, 212, 0.5);
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            backdrop-filter: blur(5px);
+            transition: var(--transition);
+        }
+
+        .slider-btn:hover { background: var(--accent); }
+        .prev-btn { right: 25px; }
+        .next-btn { left: 25px; }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .dot.active {
+            width: 30px;
+            border-radius: 10px;
+            background: var(--accent);
+        }
+
+        /* بخش‌ها */
+        section {
+            padding: 85px 25px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-title h2 {
+            font-size: 2.1rem;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+        }
+
+        .card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 35px 28px;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-icon {
+            width: 58px;
+            height: 58px;
+            background: rgba(6, 182, 212, 0.12);
+            color: var(--accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            margin-bottom: 22px;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* نوار آمار */
+        .stats-bar {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-radius: 20px;
+            padding: 45px 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+            text-align: center;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-item h3 {
+            font-size: 2.3rem;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        /* ارتباط با ما */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .info-item i {
+            width: 45px;
+            height: 45px;
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent);
+        }
+
+        .form-msg {
+            display: none;
+            padding: 12px;
+            border-radius: 8px;
+            background: rgba(16, 185, 129, 0.15);
+            color: #10b981;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* فوتر */
+        footer {
+            background: var(--surface-color);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            padding: 35px 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .socials {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .socials a {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .socials a:hover { color: var(--accent); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .slide-content h1 { font-size: 1.9rem; }
+            .contact-wrapper { grid-template-columns: 1fr; padding: 25px; }
+            .slider-btn { display: none; }
+        }
+    </style>
 </head>
 <body>
 
-<header>
-  <nav class="nav">
-    <a href="#" class="logo">WEBNET<span>20</span></a>
-    <div class="menu">
-      <a href="#" onclick="showHome()">خانه</a>
-      <a href="#articles">مطالب</a>
-      <a href="#categories">دسته‌بندی‌ها</a>
-      <a href="#about">درباره ما</a>
+    <!-- منوبار -->
+    <header>
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <i class="fas fa-microchip"></i>
+                وب‌نت ۲۰
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#home">صفحه اصلی</a></li>
+                <li><a href="#topics">حوزه‌های فناوری</a></li>
+                <li><a href="#ai-news">آمار و دستاوردها</a></li>
+                <li><a href="#contact">ارتباط با ما</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeToggle" title="تغییر تم">
+                    <i class="fas fa-sun"></i>
+                </button>
+                <button class="icon-btn" id="menuToggle" title="منو">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- پس‌زمینه تیره برای منوی همبرگری -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+
+    <!-- منوی همبرگری کشویی (سایدبار) -->
+    <aside class="side-drawer" id="sideDrawer">
+        <div class="drawer-header">
+            <h3><i class="fas fa-globe" style="margin-left: 8px;"></i>webnet20.ir</h3>
+            <button class="close-drawer" id="closeDrawer"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="drawer-menu">
+            <li><a href="#home" class="drawer-link"><i class="fas fa-home"></i> صفحه اصلی</a></li>
+            <li><a href="#topics" class="drawer-link"><i class="fas fa-layer-group"></i> حوزه‌های فناوری</a></li>
+            <li><a href="#ai-news" class="drawer-link"><i class="fas fa-chart-line"></i> آمار و دستاوردها</a></li>
+            <li><a href="#contact" class="drawer-link"><i class="fas fa-envelope"></i> ارتباط با ما</a></li>
+            <li style="border-top: 1px solid var(--border-color); margin-top: 10px; padding-top: 10px;">
+                <a id="openAuthorBtn"><i class="fas fa-user-tie"></i> درباره نویسنده</a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- پنجره مودال «درباره نویسنده» -->
+    <div class="modal-overlay" id="authorModal">
+        <div class="modal-box">
+            <button class="modal-close" id="closeAuthorBtn"><i class="fas fa-times"></i></button>
+            <div class="author-avatar">
+                <i class="fas fa-user-astronaut"></i>
+            </div>
+            <h3>درباره نویسنده</h3>
+            <p>مدیر سایت فرخی محقق و توسعه دهنده در حیطه نرم افزار</p>
+            <button class="btn btn-primary" id="okAuthorBtn">بستن</button>
+        </div>
     </div>
-  </nav>
-</header>
 
-<main class="container">
+    <!-- اسلایدر اصلی -->
+    <div class="slider-container" id="home">
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1600&q=80');">
+            <div class="slide-content">
+                <span class="slide-badge">webnet20.ir</span>
+                <h1>انقلاب هوش مصنوعی و یادگیری ماشین</h1>
+                <p>با جدیدترین مدل‌های زبانی، الگوریتم‌های هوشمند و کاربردهای واقعی AI در زندگی و کسب‌وکار آشنا شوید.</p>
+                <a href="#topics" class="btn btn-primary">شروع کاوش</a>
+            </div>
+        </div>
 
-<section id="homeView">
-  <div class="hero">
-    <div class="tag">WEBNET20 / DIGITAL WORLD</div>
-    <h1>به دنیای فناوری<br>خوش آمدید</h1>
-    <p>تازه‌ترین مطالب تکنولوژی، آموزش‌های دیجیتال، دنیای اینترنت و نوآوری را در وب‌نت ۲۰ دنبال کنید.</p>
-    <a href="#articles" class="btn">مشاهده مطالب</a>
-  </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80');">
+            <div class="slide-content">
+                <span class="slide-badge">سخت‌افزار و کامپیوتر</span>
+                <h1>پردازنده‌های مدرن و توسعه نرم‌افزار</h1>
+                <p>بررسی تخصصی معماری سیستم‌ها، ابزارهای برنامه‌نویسی و راهکارهای بهینه‌سازی نرم‌افزار و سخت‌افزار.</p>
+                <a href="#topics" class="btn btn-primary">مشاهده موضوعات</a>
+            </div>
+        </div>
 
-  <div class="section-head" id="categories">
-    <h2>دسته‌بندی مطالب</h2>
-  </div>
-  <div class="categories" id="categoryButtons"></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80');">
+            <div class="slide-content">
+                <span class="slide-badge">شبکه و اینترنت</span>
+                <h1>آینده اینترنت، امنیت سایبری و وب ۳</h1>
+                <p>راهنمای جامع پروتکل‌های شبکه، محافظت از داده‌ها در فضای آنلاین و آشنایی با زیرساخت‌های ابری.</p>
+                <a href="#contact" class="btn btn-primary">ارتباط با ما</a>
+            </div>
+        </div>
 
-  <input id="search" class="search"
-    placeholder="جست‌وجو در مطالب سایت..."
-    oninput="renderPosts()">
+        <button class="slider-btn prev-btn" onclick="changeSlide(-1)"><i class="fas fa-chevron-right"></i></button>
+        <button class="slider-btn next-btn" onclick="changeSlide(1)"><i class="fas fa-chevron-left"></i></button>
+        <div class="slider-dots" id="sliderDots"></div>
+    </div>
 
-  <div class="section-head" id="articles">
-    <h2>آخرین مطالب</h2>
-    <span class="tag" id="postCount"></span>
-  </div>
-  <div class="grid" id="posts"></div>
-</section>
+    <!-- بخش حوزه‌های تخصصی -->
+    <section id="topics">
+        <div class="section-title">
+            <h2>حوزه‌های تخصصی فناوری</h2>
+            <p>پوشش جامع اخبار، آموزش‌ها و تحلیل‌های تخصصی در دنیای دیجیتال</p>
+        </div>
 
-<section id="articleView" class="hidden">
-  <button class="btn secondary" onclick="showHome()">بازگشت به خانه</button>
-  <div class="panel">
-    <small class="tag" id="articleCategory"></small>
-    <h1 id="articleTitle"></h1>
-    <p id="articleDate" class="tag"></p>
-    <hr style="border-color:var(--border)">
-    <div id="articleBody"></div>
-  </div>
-</section>
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-brain"></i></div>
+                <h3>هوش مصنوعی (AI)</h3>
+                <p>آموزش کار با ابزارهای هوش مصنوعی، تولید تصویر و متن، مهندسی پرامپت و توسعه مدل‌های هوشمند.</p>
+            </div>
 
-<section id="adminView" class="hidden">
-  <div class="panel">
-    <div class="tag">WEBNET20 / ADMIN PANEL</div>
-    <h2>مدیریت مطالب</h2>
-    <p style="color:var(--muted)">این نسخه آزمایشی است. مطالب در حافظه همین مرورگر ذخیره می‌شوند.</p>
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-desktop"></i></div>
+                <h3>کامپیوتر و نرم‌افزار</h3>
+                <p>تحقیق و توسعه نرم‌افزارهای مدرن، معرفی سخت‌افزارها و ترفندهای بهینه‌سازی سیستم‌عامل‌ها.</p>
+            </div>
 
-    <label>عنوان مطلب</label>
-    <input id="newTitle" class="field" placeholder="عنوان مطلب">
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-globe"></i></div>
+                <h3>اینترنت و امنیت شبکه</h3>
+                <p>آموزش مدیریت سرور و دامنه، امنیت سایبری، رمزنگاری داده‌ها و زیرساخت‌های ابری.</p>
+            </div>
+        </div>
+    </section>
 
-    <label>دسته‌بندی</label>
-    <select id="newCategory" class="field">
-      <option>فناوری</option>
-      <option>آموزش</option>
-      <option>اینترنت</option>
-      <option>موبایل</option>
-      <option>هوش مصنوعی</option>
-      <option>اخبار</option>
-    </select>
+    <!-- نوار آمار -->
+    <section id="ai-news" style="padding-top: 0;">
+        <div class="stats-bar">
+            <div class="stat-item">
+                <h3>+۴۵۰</h3>
+                <p>مقاله و آموزش تخصصی</p>
+            </div>
+            <div class="stat-item">
+                <h3>+۱۲K</h3>
+                <p>کاربر فعال ماهانه</p>
+            </div>
+            <div class="stat-item">
+                <h3>۲۴/۷</h3>
+                <p>به‌روزرسانی اخبار فناوری</p>
+            </div>
+            <div class="stat-item">
+                <h3>۹۹٪</h3>
+                <p>رضایت مخاطبان</p>
+            </div>
+        </div>
+    </section>
 
-    <label>نماد مطلب (ایموجی)</label>
-    <input id="newSymbol" class="field" value="💻">
+    <!-- بخش ارتباط با ما -->
+    <section id="contact">
+        <div class="section-title">
+            <h2>ارتباط با ما</h2>
+            <p>سوال، پیشنهاد یا سفارش پروژه دارید؟ فرم زیر را پر کنید تا با شما تماس بگیریم.</p>
+        </div>
 
-    <label>خلاصه مطلب</label>
-    <input id="newSummary" class="field" placeholder="توضیح کوتاه">
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <div class="info-item">
+                    <i class="fas fa-globe"></i>
+                    <div>
+                        <h4>وب‌سایت</h4>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">webnet20.ir</p>
+                    </div>
+                </div>
 
-    <label>متن کامل مطلب</label>
-    <textarea id="newBody" class="field" placeholder="متن مطلب را وارد کنید..."></textarea>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>ایمیل</h4>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">info@webnet20.ir</p>
+                    </div>
+                </div>
 
-    <button class="btn" onclick="addPost()">انتشار مطلب</button>
-    <button class="btn secondary" onclick="showHome()">بازگشت به سایت</button>
-  </div>
+                <div class="info-item">
+                    <i class="fas fa-user-cog"></i>
+                    <div>
+                        <h4>مدیریت</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">فرخی (محقق و توسعه‌دهنده نرم‌افزار)</p>
+                    </div>
+                </div>
+            </div>
 
-  <div class="panel">
-    <h3>مطالب ثبت‌شده</h3>
-    <div id="adminPosts"></div>
-  </div>
-</section>
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <input type="text" id="name" placeholder="نام و نام خانوادگی" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="آدرس ایمیل" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" rows="4" placeholder="پیام شما..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">ارسال پیام <i class="fas fa-paper-plane" style="margin-right: 8px;"></i></button>
+                <div class="form-msg" id="formMsg">پیام شما با موفقیت ثبت شد! به‌زودی با شما تماس می‌گیریم.</div>
+            </form>
+        </div>
+    </section>
 
-<section id="loginView" class="hidden">
-  <div class="panel" style="max-width:430px;margin:50px auto">
-    <h2>ورود مدیریت</h2>
-    <p style="color:var(--muted)">رمز عبور مدیریت را وارد کنید.</p>
-    <input id="adminPassword" class="field" type="password" placeholder="رمز عبور">
-    <button class="btn" onclick="login()">ورود</button>
-    <button class="btn secondary" onclick="showHome()">بازگشت</button>
-    <p id="loginError" style="color:#ff7272"></p>
-  </div>
-</section>
+    <!-- فوتر -->
+    <footer>
+        <p>© ۲۰۲۶ تمامی حقوق برای وب‌سایت <strong>webnet20.ir</strong> محفوظ است.</p>
+        <div class="socials">
+            <a href="#"><i class="fab fa-telegram"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+    </footer>
 
-<section id="about" style="margin-top:50px">
-  <div class="section-head"><h2>درباره Webnet20</h2></div>
-  <div class="panel">
-    <p>وب‌نت ۲۰؛ رسانه‌ای برای علاقه‌مندان به فناوری، اینترنت، آموزش و دنیای دیجیتال.</p>
-    <p class="tag">FARROKHI TECH</p>
-  </div>
-</section>
+    <script>
+        // 1. منوی همبرگری (کشویی)
+        const menuToggle = document.getElementById('menuToggle');
+        const sideDrawer = document.getElementById('sideDrawer');
+        const drawerOverlay = document.getElementById('drawerOverlay');
+        const closeDrawer = document.getElementById('closeDrawer');
 
-</main>
+        function openMenu() {
+            sideDrawer.classList.add('active');
+            drawerOverlay.classList.add('active');
+        }
 
-<footer>
-  <strong>WEBNET20</strong>
-  <p>دنیای فناوری و اطلاعات دیجیتال</p>
-  <p>© 2026 Webnet20 - All Rights Reserved</p>
-  <a href="#" onclick="openLogin()" class="read">ورود مدیریت</a>
-</footer>
+        function closeMenu() {
+            sideDrawer.classList.remove('active');
+            drawerOverlay.classList.remove('active');
+        }
 
-<script>
-const KEY = "webnet20_posts_v1";
+        menuToggle.addEventListener('click', openMenu);
+        closeDrawer.addEventListener('click', closeMenu);
+        drawerOverlay.addEventListener('click', closeMenu);
 
-const defaults = [
- {id:1,title:"به وب‌نت ۲۰ خوش آمدید",category:"فناوری",symbol:"🌐",
- summary:"شروع فعالیت رسانه دیجیتال Webnet20",
- body:"به وب‌نت ۲۰ خوش آمدید. اینجا قرار است درباره فناوری، اینترنت، آموزش و دنیای دیجیتال مطالب مفید منتشر کنیم."},
- {id:2,title:"هوش مصنوعی و آینده فناوری",category:"هوش مصنوعی",symbol:"🤖",
- summary:"نگاهی به تحول دنیای هوش مصنوعی",
- body:"هوش مصنوعی یکی از مهم‌ترین فناوری‌های دوران ماست و در زمینه‌های مختلف زندگی و کسب‌وکار کاربرد دارد."},
- {id:3,title:"امنیت در دنیای اینترنت",category:"اینترنت",symbol:"🔐",
- summary:"چگونه امنیت حساب‌های آنلاین خود را افزایش دهیم؟",
- body:"استفاده از رمزهای عبور قوی، تأیید دومرحله‌ای و به‌روزرسانی نرم‌افزارها از اصول مهم امنیت دیجیتال است."}
-];
+        document.querySelectorAll('.drawer-link').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
 
-function getPosts(){
- try{
-  const data=localStorage.getItem(KEY);
-  return data ? JSON.parse(data) : defaults;
- }catch(e){return defaults}
-}
-let posts=getPosts();
-let activeCategory="همه";
+        // 2. پنجره «درباره نویسنده»
+        const openAuthorBtn = document.getElementById('openAuthorBtn');
+        const authorModal = document.getElementById('authorModal');
+        const closeAuthorBtn = document.getElementById('closeAuthorBtn');
+        const okAuthorBtn = document.getElementById('okAuthorBtn');
 
-function save(){
- localStorage.setItem(KEY,JSON.stringify(posts));
-}
+        openAuthorBtn.addEventListener('click', () => {
+            closeMenu();
+            authorModal.classList.add('active');
+        });
 
-function categories(){
- const names=["همه",...new Set(posts.map(p=>p.category))];
- document.getElementById("categoryButtons").innerHTML=names.map(c=>
- `<button class="category ${activeCategory===c?'active':''}" onclick="setCategory(${JSON.stringify(c)})">${c}</button>`
- ).join("");
-}
+        function closeAuthorModal() {
+            authorModal.classList.remove('active');
+        }
 
-function setCategory(c){
- activeCategory=c;
- renderPosts();
-}
+        closeAuthorBtn.addEventListener('click', closeAuthorModal);
+        okAuthorBtn.addEventListener('click', closeAuthorModal);
+        authorModal.addEventListener('click', (e) => {
+            if (e.target === authorModal) closeAuthorModal();
+        });
 
-function renderPosts(){
- const q=document.getElementById("search").value.trim().toLowerCase();
- const filtered=posts.filter(p=>
- (activeCategory==="همه"||p.category===activeCategory)&&
- (p.title+" "+p.summary+" "+p.body).toLowerCase().includes(q)
- );
- categories();
- document.getElementById("postCount").textContent=filtered.length+" مطلب";
- document.getElementById("posts").innerHTML=filtered.length?filtered.map(p=>`
- <article class="card">
- <div class="symbol">${escapeHTML(p.symbol)}</div>
- <small>${escapeHTML(p.category)}</small>
- <h3>${escapeHTML(p.title)}</h3>
- <p>${escapeHTML(p.summary)}</p>
- <a href="#" class="read" onclick="openPost(${Number(p.id)});return false">ادامه مطلب ←</a>
- </article>`).join(""):'<p>مطلبی پیدا نشد.</p>';
-}
+        // 3. تغییر تم (Dark / Light)
+        const themeToggle = document.getElementById('themeToggle');
+        const icon = themeToggle.querySelector('i');
 
-function escapeHTML(s){
- return String(s??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'light') {
+                document.documentElement.removeAttribute('data-theme');
+                icon.className = 'fas fa-sun';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                icon.className = 'fas fa-moon';
+            }
+        });
 
-function hideViews(){
- ["homeView","articleView","adminView","loginView"].forEach(id=>
- document.getElementById(id).classList.add("hidden"));
-}
+        // 4. اسلایدر
+        const slides = document.querySelectorAll('.slide');
+        const dotsContainer = document.getElementById('sliderDots');
+        let currentSlide = 0;
 
-function showHome(){
- hideViews();
- document.getElementById("homeView").classList.remove("hidden");
- window.scrollTo(0,0);
-}
+        slides.forEach((_, idx) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (idx === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(idx));
+            dotsContainer.appendChild(dot);
+        });
 
-function openPost(id){
- const p=posts.find(x=>x.id===id);
- if(!p)return;
- hideViews();
- document.getElementById("articleView").classList.remove("hidden");
- document.getElementById("articleTitle").textContent=p.title;
- document.getElementById("articleCategory").textContent=p.category;
- document.getElementById("articleDate").textContent="WEBNET20";
- document.getElementById("articleBody").textContent=p.body;
- window.scrollTo(0,0);
-}
+        const dots = document.querySelectorAll('.dot');
 
-function openLogin(){
- hideViews();
- document.getElementById("loginView").classList.remove("hidden");
- window.scrollTo(0,0);
- return false;
-}
+        function goToSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
 
-function login(){
- const password=document.getElementById("adminPassword").value;
- // رمز آزمایشی؛ حتماً قبل از انتشار عمومی تغییر کند.
- if(password==="Webnet20-2026"){
-  hideViews();
-  document.getElementById("adminView").classList.remove("hidden");
-  document.getElementById("adminPassword").value="";
-  renderAdmin();
- }else{
-  document.getElementById("loginError").textContent="رمز عبور صحیح نیست.";
- }
-}
+        function changeSlide(direction) {
+            goToSlide(currentSlide + direction);
+        }
 
-function addPost(){
- const title=document.getElementById("newTitle").value.trim();
- const summary=document.getElementById("newSummary").value.trim();
- const body=document.getElementById("newBody").value.trim();
- if(!title||!body){
-  alert("عنوان و متن مطلب را وارد کنید.");
-  return;
- }
- posts.unshift({
-  id:Date.now(),
-  title,
-  category:document.getElementById("newCategory").value,
-  symbol:document.getElementById("newSymbol").value.trim()||"📰",
-  summary:summary||"مطالب جدید در Webnet20",
-  body
- });
- save();
- ["newTitle","newSummary","newBody"].forEach(id=>document.getElementById(id).value="");
- renderAdmin();
- renderPosts();
- alert("مطلب در این مرورگر ذخیره شد.");
-}
+        setInterval(() => changeSlide(1), 6000);
 
-function deletePost(id){
- if(!confirm("این مطلب حذف شود؟"))return;
- posts=posts.filter(p=>p.id!==id);
- save();
- renderAdmin();
- renderPosts();
-}
+        // 5. فرم ارتباط با ما
+        const contactForm = document.getElementById('contactForm');
+        const formMsg = document.getElementById('formMsg');
 
-function renderAdmin(){
- document.getElementById("adminPosts").innerHTML=posts.map(p=>`
- <div style="padding:12px;border-bottom:1px solid var(--border)">
- <strong>${escapeHTML(p.title)}</strong>
- <div class="admin-actions">
- <button class="btn danger" onclick="deletePost(${Number(p.id)})">حذف مطلب</button>
- </div></div>`).join("")||"هنوز مطلبی ثبت نشده است.";
-}
-
-renderPosts();
-</script>
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formMsg.style.display = 'block';
+            contactForm.reset();
+            setTimeout(() => {
+                formMsg.style.display = 'none';
+            }, 4000);
+        });
+    </script>
 </body>
 </html>
