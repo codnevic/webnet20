@@ -780,53 +780,65 @@
 
     <!-- بخش ارتباط با ما -->
     <section id="contact">
-        <div class="section-title">
-            <h2>ارتباط با ما</h2>
-            <p>سوال، پیشنهاد یا سفارش پروژه دارید؟ فرم زیر را پر کنید تا با شما تماس بگیریم.</p>
-        </div>
+    <div class="section-title">
+        <h2>ارتباط با ما</h2>
+        <p>سوال، پیشنهاد یا سفارش پروژه دارید؟ فرم زیر را پر کنید تا با شما تماس بگیریم.</p>
+    </div>
 
-        <div class="contact-wrapper">
-            <div class="contact-info">
-                <div class="info-item">
-                    <i class="fas fa-globe"></i>
-                    <div>
-                        <h4>وب‌سایت</h4>
-                        <p style="color: var(--text-muted); font-size: 0.95rem;">webnet20.ir</p>
-                    </div>
-                </div>
-
-                <div class="info-item">
-                    <i class="fas fa-envelope"></i>
-                    <div>
-                        <h4>ایمیل</h4>
-                        <p style="color: var(--text-muted); font-size: 0.95rem;">info@webnet20.ir</p>
-                    </div>
-                </div>
-
-                <div class="info-item">
-                    <i class="fas fa-user-cog"></i>
-                    <div>
-                        <h4>مدیریت</h4>
-                        <p style="color: var(--text-muted); font-size: 0.9rem;">فرخی (محقق و توسعه‌دهنده نرم‌افزار)</p>
-                    </div>
+    <div class="contact-wrapper">
+        <div class="contact-info">
+            <div class="info-item">
+                <i class="fas fa-globe"></i>
+                <div>
+                    <h4>وب‌سایت</h4>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">webnet20.ir</p>
                 </div>
             </div>
 
-            <form class="contact-form" id="contactForm">
-                <div class="form-group">
-                    <input type="text" id="name" placeholder="نام و نام خانوادگی" required>
+            <div class="info-item">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <h4>ایمیل</h4>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">info@webnet20.ir</p>
                 </div>
-                <div class="form-group">
-                    <input type="email" id="email" placeholder="آدرس ایمیل" required>
+            </div>
+
+            <div class="info-item">
+                <i class="fas fa-user-cog"></i>
+                <div>
+                    <h4>مدیریت</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">فرخی (محقق و توسعه‌دهنده نرم‌افزار)</p>
                 </div>
-                <div class="form-group">
-                    <textarea id="message" rows="4" placeholder="پیام شما..." required></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary">ارسال پیام <i class="fas fa-paper-plane" style="margin-right: 8px;"></i></button>
-                <div class="form-msg" id="formMsg">پیام شما با موفقیت ثبت شد! به‌زودی با شما تماس می‌گیریم.</div>
-            </form>
+            </div>
         </div>
-    </section>
+
+        <form class="contact-form" id="contactForm">
+            <div class="form-group">
+                <input type="text" id="name" name="name"
+                placeholder="نام و نام خانوادگی" required>
+            </div>
+
+            <div class="form-group">
+                <input type="email" id="email" name="email"
+                placeholder="آدرس ایمیل" required>
+            </div>
+
+            <div class="form-group">
+                <textarea id="message" name="message" rows="4"
+                placeholder="پیام شما..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                ارسال پیام
+                <i class="fas fa-paper-plane" style="margin-right: 8px;"></i>
+            </button>
+
+            <div class="form-msg" id="formMsg" style="display:none;">
+                پیام شما با موفقیت ارسال شد!
+            </div>
+        </form>
+    </div>
+</section>
 
     <!-- فوتر -->
     <footer>
@@ -838,7 +850,7 @@
             <a href="#"><i class="fab fa-linkedin"></i></a>
         </div>
     </footer>
-
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script>
         // 1. منوی همبرگری (کشویی)
         const menuToggle = document.getElementById('menuToggle');
@@ -930,17 +942,8 @@
         setInterval(() => changeSlide(1), 6000);
 
         // 5. فرم ارتباط با ما
-        const contactForm = document.getElementById('contactForm');
-        const formMsg = document.getElementById('formMsg');
-
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            formMsg.style.display = 'block';
-            contactForm.reset();
-            setTimeout(() => {
-                formMsg.style.display = 'none';
-            }, 4000);
-        });
+        
     </script>
+
 </body>
 </html>
