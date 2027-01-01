@@ -942,7 +942,49 @@
         setInterval(() => changeSlide(1), 6000);
 
         // 5. فرم ارتباط با ما
-        
+        // 5. ارسال واقعی پیام فرم تماس با EmailJS
+const contactForm = document.getElementById('contactForm');
+const formMsg = document.getElementById('formMsg');
+
+contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    submitBtn.innerText = 'در حال ارسال...';
+    formMsg.style.display = 'none';
+
+    const templateParams = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        message: document.getElementById('message').value,
+        time: new Date().toLocaleString('fa-IR')
+    };
+
+    try {
+        await emailjs.send(
+            'service_ztdfrpl',
+            'template_w42z3ft',
+            templateParams,
+            'BApZ8T2A_wqF-FhHO'
+        );
+
+        formMsg.innerText = 'پیام شما با موفقیت ارسال شد!';
+        formMsg.style.display = 'block';
+        formMsg.style.color = 'green';
+        contactForm.reset();
+
+    } catch (error) {
+        console.error('EmailJS Error:', error);
+        formMsg.innerText = 'ارسال پیام ناموفق بود. دوباره تلاش کنید.';
+        formMsg.style.display = 'block';
+        formMsg.style.color = 'red';
+
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerText = 'ارسال پیام';
+    }
+});
     </script>
 
 </body>
