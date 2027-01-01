@@ -18,6 +18,8 @@
             --text-muted: #94a3b8;
             --primary: #3b82f6;
             --accent: #06b6d4;
+            --software-accent: #06b6d4;
+            --security-accent: #06b6d4;
             --nav-bg: rgba(11, 15, 25, 0.88);
             --border-color: rgba(255, 255, 255, 0.08);
             --transition: all 0.3s ease;
@@ -30,6 +32,8 @@
             --text-muted: #475569;
             --primary: #2563eb;
             --accent: #0891b2;
+            --software-accent: #0891b2;
+            --security-accent: #0891b2;
             --nav-bg: rgba(248, 250, 252, 0.92);
             --border-color: rgba(0, 0, 0, 0.08);
         }
@@ -473,6 +477,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 28px;
+            align-items: start;
         }
 
         .card {
@@ -485,21 +490,29 @@
 
         .card:hover {
             transform: translateY(-7px);
-            border-color: var(--accent);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
         }
+
+        .card-ai:hover,
+        .card-software:hover,
+        .card-security:hover { border-color: var(--accent); }
 
         .card-icon {
             width: 58px;
             height: 58px;
-            background: rgba(6, 182, 212, 0.12);
-            color: var(--accent);
             border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 1.7rem;
             margin-bottom: 22px;
+        }
+
+        .card-ai .card-icon,
+        .card-software .card-icon,
+        .card-security .card-icon {
+            background: rgba(6, 182, 212, 0.14);
+            color: var(--accent);
         }
 
         .card h3 {
@@ -510,6 +523,126 @@
         .card p {
             color: var(--text-muted);
             font-size: 0.95rem;
+        }
+
+        /* دکمه‌ها و تیترهای بازشونده (Accordion) با رنگ آبی فیروزه‌ای یکدست */
+        .topic-heading-trigger {
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            color: var(--accent);
+        }
+
+        .topic-heading-trigger:hover {
+            opacity: 0.85;
+        }
+
+        .topic-toggle-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-top: 16px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: right;
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.35);
+            color: var(--accent);
+        }
+
+        .topic-toggle-btn:hover {
+            filter: brightness(1.12);
+        }
+
+        .topic-toggle-icon {
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        .topic-panel {
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-color);
+            text-align: right;
+        }
+
+        /* استایل‌های اختصاصی پنل هوش مصنوعی (فیروزه‌ای + h3/h4) */
+        .panel-ai h4.ai-cat-title {
+            color: var(--text-color);
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin: 20px 0 8px;
+            padding-bottom: 6px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .panel-ai h3 {
+            color: var(--accent);
+            font-size: 1.06rem;
+            margin: 14px 0 5px;
+        }
+
+        .panel-ai p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 8px;
+        }
+
+        /* استایل‌های اختصاصی پنل کامپیوتر و نرم‌افزار (فیروزه‌ای + h3/ul) */
+        .panel-software h3 {
+            color: var(--accent);
+            font-size: 1.08rem;
+            margin: 16px 0 8px;
+        }
+
+        .panel-software ul {
+            list-style: disc;
+            padding-right: 20px;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        .panel-software li {
+            margin-bottom: 8px;
+        }
+
+        .panel-software strong {
+            color: var(--text-color);
+        }
+
+        /* استایل‌های اختصاصی پنل اینترنت و امنیت شبکه (فیروزه‌ای + h3/ol/blockquote) */
+        .panel-security h3 {
+            color: var(--accent);
+            font-size: 1.08rem;
+            margin: 16px 0 8px;
+        }
+
+        .panel-security ol {
+            padding-right: 20px;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        .panel-security li {
+            margin-bottom: 8px;
+        }
+
+        .panel-security blockquote {
+            margin-top: 14px;
+            padding: 10px 14px;
+            border-right: 3px solid var(--accent);
+            background: rgba(6, 182, 212, 0.08);
+            border-radius: 6px;
+            color: var(--text-color);
+            font-size: 0.9rem;
         }
 
         /* نوار آمار */
@@ -614,7 +747,8 @@
             margin-top: 15px;
             display: flex;
             justify-content: center;
-            gap: 15px;
+            align-items: center;
+            gap: 18px;
         }
 
         .socials a {
@@ -623,7 +757,16 @@
             transition: var(--transition);
         }
 
+        .socials a.instagram-link {
+            font-size: 1.65rem;
+            color: var(--accent);
+        }
+
         .socials a:hover { color: var(--accent); }
+
+        .socials a.instagram-link:hover {
+            transform: scale(1.12);
+        }
 
         @media (max-width: 768px) {
             .nav-links { display: none; }
@@ -688,10 +831,11 @@
             <div class="author-avatar">
                 <i class="fas fa-user-astronaut"></i>
             </div>
-            <h3>درباره ما </h3>
-            <p>مدیر سایت
-            </br>
-             آقای فرخی محقق و توسعه دهنده در زمینه نرم افزار و طراحی سایت و دانش هوش مصنوعی </p>
+            <h3>درباره ما</h3>
+            <p>
+                مدیر سایت<br />
+                آقای فرخی، محقق و توسعه‌دهنده در زمینه نرم‌افزار، طراحی سایت و دانش هوش مصنوعی
+            </p>
             <button class="btn btn-primary" id="okAuthorBtn">بستن</button>
         </div>
     </div>
@@ -738,149 +882,130 @@
         </div>
 
         <div class="grid-3">
-            <div class="card">
+            <!-- بخش ۱: هوش مصنوعی (فیروزه‌ای) -->
+            <div class="card card-ai">
                 <div class="card-icon"><i class="fas fa-brain"></i></div>
-                <h3>هوش مصنوعی (AI)</h3>
-               
-                </br>
-                <div dir="rtl">
-  نیم نگاهی به لیست برترین‌های هوش مصنوعی تا ژانویه ۲۰۲۷ <br />
-  لیست دستیارهای هوشمند و عمومی<br />
+                <h3 class="topic-heading-trigger" data-target="panelAi" role="button" tabindex="0" aria-expanded="false" aria-controls="panelAi">
+                    هوش مصنوعی (AI)
+                </h3>
+                <p>نیم‌نگاهی به لیست برترین‌های هوش مصنوعی تا ژانویه ۲۰۲۷؛ برای مشاهده لیست کامل، کلیک کنید.</p>
 
-  <h3 style="color: turquoise;">chatgbt</h3>
-  سوم سپتامبر ۲۰۲۶ مدل GPT-6 Astra (استرا)
-  به عنوان غول فناوری در حیطه هوش مصنوعی به بازار عرضه شد
-  برنامه‌نویسی، تولید محتوا، تحلیل فایل، ساخت تصویر، تحقیق، صدا، تحلیل داده و انجام کارهای چندمرحله‌ای.<br />
+                <button type="button" class="topic-toggle-btn" data-target="panelAi" data-open-label="بستن لیست هوش مصنوعی" data-closed-label="مشاهده لیست کامل هوش مصنوعی" aria-expanded="false" aria-controls="panelAi">
+                    <span>مشاهده لیست کامل هوش مصنوعی</span>
+                    <span class="topic-toggle-icon">+</span>
+                </button>
 
-  <h3 style="color: turquoise;">claude</h3>
-  - تحلیل منطقی، برنامه‌نویسی، نوشتن متن حرفه‌ای، بررسی اسناد طولانی و ساخت نرم‌افزار.<br />
+                <div class="topic-panel panel-ai" id="panelAi" hidden>
+                    <h4 class="ai-cat-title">لیست دستیارهای هوشمند و عمومی</h4>
+                    <h3>ChatGPT</h3>
+                    <p>سوم سپتامبر ۲۰۲۶ مدل GPT-6 Astra (استرا) به عنوان غول فناوری در حیطه هوش مصنوعی به بازار عرضه شد؛ برنامه‌نویسی، تولید محتوا، تحلیل فایل، ساخت تصویر، تحقیق، صدا، تحلیل داده و انجام کارهای چندمرحله‌ای.</p>
+                    <h3>Claude</h3>
+                    <p>- تحلیل منطقی، برنامه‌نویسی، نوشتن متن حرفه‌ای، بررسی اسناد طولانی و ساخت نرم‌افزار.</p>
+                    <h3>Google Gemini</h3>
+                    <p>- تحلیل تصویر و ویدئو، برنامه‌نویسی، تحقیق، کار با Gmail و Google Doc.</p>
+                    <h3>Microsoft Copilot</h3>
+                    <p>- کار با Word، Excel، PowerPoint، ایمیل و ابزارهای اداری.</p>
+                    <h3>DeepSeek</h3>
+                    <p>- استدلال، حل مسائل ریاضی، برنامه‌نویسی و تحلیل فنی.</p>
+                    <h3>Grok</h3>
+                    <p>- پاسخ‌گویی، تحلیل موضوعات روز، جست‌وجوی اطلاعات و تولید محتوا.</p>
+                    <h3>Perplexity</h3>
+                    <p>- جست‌وجوی هوشمند اینترنت، تحقیق تخصصی و ارائه منابع و لینک‌های استنادی.</p>
+                    <h3>Poe</h3>
+                    <p>- دسترسی به مدل‌های مختلف هوش مصنوعی در یک محیط.</p>
 
-  <h3 style="color: turquoise;">Google Gemini</h3>
-  - تحلیل تصویر و ویدئو، برنامه‌نویسی، تحقیق، کار با Gmail و Google Doc<br />
+                    <h4 class="ai-cat-title">طراحی و تولید تصویر</h4>
+                    <h3>Midjourney</h3>
+                    <p>- تولید تصاویر فوق‌العاده حرفه‌ای، هنری، تبلیغاتی و واقع‌گرایانه.</p>
+                    <h3>Adobe Firefly</h3>
+                    <p>- ویرایش عکس، حذف و اضافه اشیا، طراحی تبلیغاتی و تولید تصاویر.</p>
+                    <h3>Leonardo AI</h3>
+                    <p>- طراحی شخصیت، لباس، محصولات، تصاویر سه‌بعدی و آثار هنری.</p>
+                    <h3>Ideogram</h3>
+                    <p>- طراحی پوستر، بنر، لوگو و تصاویر دارای نوشته.</p>
+                    <h3>Recraft</h3>
+                    <p>- طراحی لوگو، تصاویر برداری، آیکون و هویت بصری.</p>
+                    <h3>FLUX</h3>
+                    <p>- تولید تصاویر واقع‌گرایانه و کنترل جزئیات تصویر.</p>
 
-  <h3 style="color: turquoise;">Microsoft Copilot</h3>
-  - کار با Word، Excel، PowerPoint، ایمیل و ابزارهای اداری.<br />
-
-  <h3 style="color: turquoise;">DeepSeek</h3>
-  - استدلال، حل مسائل ریاضی، برنامه‌نویسی و تحلیل فنی.<br />
-
-  <h4>Grok</h4>
-  - پاسخ‌گویی، تحلیل موضوعات روز، جست‌وجوی اطلاعات و تولید محتوا.<br />
-
-  <h3 style="color: turquoise;">Perplexity</h3>
-  - جست‌وجوی هوشمند اینترنت، تحقیق تخصصی و ارائه منابع و لینک‌های استنادی.<br />
-
-  <h3 style="color: turquoise;">Poe</h3>
-  - دسترسی به مدل‌های مختلف هوش مصنوعی در یک محیط.<br />
-
-  <h3 style="color: turquoise;">لیست هوش مصنوعی‌های طراحی و تولید تصویر به شرح زیر به ترتیب برترین‌ها</h3><br />
-
-  <h3 style="color: turquoise;">Midjourney</h3>
-  - تولید تصاویر فوق‌العاده حرفه‌ای، هنری، تبلیغاتی و واقع‌گرایانه.<br />
-
-  <h3 style="color: turquoise;">Adobe Firefly</h3>
-  - ویرایش عکس، حذف و اضافه اشیا، طراحی تبلیغاتی و تولید تصاویر.<br />
-
-  <h3 style="color: turquoise;">Leonardo AI</h3>
-  - طراحی شخصیت، لباس، محصولات، تصاویر سه‌بعدی و آثار هنری.<br />
-
-  <h3 style="color: turquoise;">Ideogram</h3>
-  - طراحی پوستر، بنر، لوگو و تصاویر دارای نوشته.<br />
-
-  <h3 style="color: turquoise;">Recraft</h3>
-  - طراحی لوگو، تصاویر برداری، آیکون و هویت بصری.<br />
-
-  <h3 style="color: turquoise;">FLUX</h3>
-  - تولید تصاویر واقع‌گرایانه و کنترل جزئیات تصویر<br /><br />
-
-  لیست برترین‌های تولید ساخت ویدیو و انیمیشن<br />
-
-  <h3 style="color: turquoise;">Google Veo</h3>
-  - تولید ویدئوهای سینمایی از متن و تصویر.<br />
-
-  <h3 style="color: turquoise;">Runway</h3>
-  - ساخت ویدئو، حذف پس‌زمینه، تغییر صحنه و جلوه‌های ویژه.<br />
-
-  <h3 style="color: turquoise;">Kling AI</h3>
-  - تبدیل تصویر به ویدئو، حرکت طبیعی شخصیت‌ها و ساخت کلیپ.<br />
-
-  <h3 style="color: turquoise;">Pika</h3>
-  - ساخت کلیپ‌های کوتاه، افکت‌های تصویری و انیمیشن.<br />
-
-  <h3 style="color: turquoise;">Synthesia</h3>
-  - ساخت ویدئوهای آموزشی و تبلیغاتی با مجری مجازی.<br />
-
-  <h3 style="color: turquoise;">HeyGen</h3>
-  - ساخت آواتار سخنگو، دوبله و ترجمه ویدئو و تولید محتوای تبلیغاتی<br /><br />
-
-  هوش مصنوعی صدا، موسیقی و گویندگی<br />
-
-  <h3 style="color: turquoise;">ElevenLabs</h3>
-  - تولید صدای طبیعی، گویندگی، دوبله و تبدیل متن به گفتار.<br />
-
-  <h3 style="color: turquoise;">Suno AI</h3>
-  - ساخت آهنگ کامل، خوانندگی، تنظیم موسیقی و تولید سبک‌های مختلف.<br />
-
-  <h3 style="color: turquoise;">Udio</h3>
-  - تولید موسیقی و آهنگ با سبک‌های متنوع.<br />
-
-  <h3 style="color: turquoise;">Descript</h3>
-  - ویرایش صوت و ویدئو، حذف مکث‌ها و تنظیم گفتار<br /><br />
-
-  لیست برترین‌های برنامه نویسی ساخت و اصلاح و رفع خطای سایت<br />
-
-  <h3 style="color: turquoise;">GitHub Copilot</h3>
-  - تکمیل خودکار کد، پیشنهاد دستورات و کمک به توسعه نرم‌افزار.<br />
-
-  <h3 style="color: turquoise;">Lovable</h3>
-  - ساخت سایت و اپلیکیشن از طریق توضیح متنی.<br />
-
-  <h3 style="color: turquoise;">Replit</h3>
-  - برنامه‌نویسی آنلاین، ساخت اپلیکیشن و اجرای پروژه.<br />
-
-  <h3 style="color: turquoise;">Bolt.new</h3>
-  - ساخت سریع سایت و اپلیکیشن تحت وب با دستور متنی.<br />
-
-  <h3 style="color: turquoise;">حالا لیست چند ابزار تکمیلی که ارزش شناختن دارند</h3>
-
-  <h3 style="color: turquoise;">NotebookLM</h3>
-  تحقیق روی فایل‌ها و اسناد شخصی<br />
-
-  <h3 style="color: turquoise;">Gamma</h3>
-  ساخت پاورپوینت و ارائه<br />
-
-  <h3 style="color: turquoise;">Canva AI</h3>
-  طراحی پوستر و محتوای شبکه اجتماعی<br />
-
-  <h3 style="color: turquoise;">n8n</h3>
-  خودکارسازی فرایندها و اتصال ابزارها<br />
-
-  <h3 style="color: turquoise;">Grammarly</h3>
-  اصلاح نگارش و دستور زبان<br />
-
-  <h3 style="color: turquoise;">Julius AI</h3>
-  تحلیل داده و نمودار<br />
-
-  <h3 style="color: turquoise;">Mistral Le Chat</h3>
-  دستیار هوشمند و تحلیل اطلاعات<br />
-</div>
-
-
-                
-                
-                </p>
+                    <h4 class="ai-cat-title">ویدیو، صدا، کدنویسی و ابزارهای تکمیلی</h4>
+                    <h3>Google Veo / Runway / Kling AI / Pika / Synthesia / HeyGen</h3>
+                    <p>- تولید ویدئوهای سینمایی، آواتار سخنگو، دوبله و تدوین هوشمند.</p>
+                    <h3>ElevenLabs / Suno AI / Udio / Descript</h3>
+                    <p>- تولید صدای طبیعی، آهنگ‌سازی و ویرایش صوت و پادکست.</p>
+                    <h3>GitHub Copilot / Lovable / Replit / Bolt.new</h3>
+                    <p>- توسعه سریع وب‌اپلیکیشن، تکمیل کد و رفع خطا.</p>
+                    <h3>NotebookLM / Gamma / Canva AI / n8n / Grammarly / Julius AI / Mistral Le Chat</h3>
+                    <p>- تحقیق روی اسناد، ساخت ارائه، اتوماسیون و تحلیل داده.</p>
+                </div>
             </div>
 
-            <div class="card">
+            <!-- بخش ۲: کامپیوتر و نرم‌افزار (فیروزه‌ای) -->
+            <div class="card card-software">
                 <div class="card-icon"><i class="fas fa-desktop"></i></div>
-                <h3>کامپیوتر و نرم‌افزار</h3>
-                <p>تحقیق و توسعه نرم‌افزارهای مدرن، معرفی سخت‌افزارها و ترفندهای بهینه‌سازی سیستم‌عامل‌ها.</p>
+                <h3 class="topic-heading-trigger" data-target="panelSoftware" role="button" tabindex="0" aria-expanded="false" aria-controls="panelSoftware">
+                    کامپیوتر و نرم‌افزار
+                </h3>
+                <p>معماری سخت‌افزار، سیستم‌عامل‌ها و اصول توسعه نرم‌افزارهای سریع و پایدار.</p>
+
+                <button type="button" class="topic-toggle-btn" data-target="panelSoftware" data-open-label="بستن راهنمای کامپیوتر" data-closed-label="مشاهده راهنمای کامپیوتر و نرم‌افزار" aria-expanded="false" aria-controls="panelSoftware">
+                    <span>مشاهده راهنمای کامپیوتر و نرم‌افزار</span>
+                    <span class="topic-toggle-icon">+</span>
+                </button>
+
+                <div class="topic-panel panel-software" id="panelSoftware" hidden>
+                    <h3>سخت‌افزار کلیدی</h3>
+                    <ul>
+                        <li><strong>CPU و NPU:</strong> پردازش عمومی در کنار شتاب‌دهنده‌های محلی برای هوش مصنوعی.</li>
+                        <li><strong>RAM و NVMe SSD:</strong> پهنای باند بالا برای جلوگیری از گلوگاه در پروژه‌های سنگین.</li>
+                        <li><strong>مادربرد و تغذیه:</strong> پایداری ولتاژ و پشتیبانی از استانداردهای جدید PCIe.</li>
+                    </ul>
+
+                    <h3>لایه‌های نرم‌افزاری</h3>
+                    <ul>
+                        <li><strong>سیستم‌عامل:</strong> مدیریت حافظه، زمان‌بندی پردازش‌ها و درایورها (Linux, Windows, macOS).</li>
+                        <li><strong>برنامه‌های کاربردی و وب:</strong> ابزارهای آفیس، ویرایشگرها و اپلیکیشن‌های چندپلتفرمه.</li>
+                        <li><strong>ذخیره‌سازی محلی و ابری:</strong> ترکیب <code>localStorage</code>/SQLite برای سرعت آفلاین و همگام‌سازی ابری.</li>
+                    </ul>
+
+                    <h3>بهینه‌سازی روزمره</h3>
+                    <ul>
+                        <li>غیرفعال کردن برنامه‌های استارتاپ غیرضروری و به‌روزرسانی منظم درایورها.</li>
+                        <li>کنترل دما و گردگیری دوره‌ای برای حفظ کلاک پایدار پردازنده.</li>
+                    </ul>
+                </div>
             </div>
 
-            <div class="card">
+            <!-- بخش ۳: اینترنت و امنیت شبکه (فیروزه‌ای) -->
+            <div class="card card-security">
                 <div class="card-icon"><i class="fas fa-globe"></i></div>
-                <h3>اینترنت و امنیت شبکه</h3>
-                <p>آموزش مدیریت سرور و دامنه، امنیت سایبری، رمزنگاری داده‌ها و زیرساخت‌های ابری.</p>
+                <h3 class="topic-heading-trigger" data-target="panelSecurity" role="button" tabindex="0" aria-expanded="false" aria-controls="panelSecurity">
+                    اینترنت و امنیت شبکه
+                </h3>
+                <p>مدیریت دامنه و DNS، رمزنگاری ارتباطات و اصول دفاع در برابر حملات سایبری.</p>
+
+                <button type="button" class="topic-toggle-btn" data-target="panelSecurity" data-open-label="بستن راهنمای امنیت شبکه" data-closed-label="مشاهده راهنمای اینترنت و امنیت شبکه" aria-expanded="false" aria-controls="panelSecurity">
+                    <span>مشاهده راهنمای اینترنت و امنیت شبکه</span>
+                    <span class="topic-toggle-icon">+</span>
+                </button>
+
+                <div class="topic-panel panel-security" id="panelSecurity" hidden>
+                    <h3>ستون‌های ارتباطات مدرن</h3>
+                    <ol>
+                        <li><strong>DNS و هاستینگ:</strong> تنظیم صحیح رکوردهای A، AAAA، MX و SPF/DKIM برای تحویل ایمیل.</li>
+                        <li><strong>TLS / HTTPS:</strong> رمزنگاری سرتاسری ترافیک و فعال‌سازی HSTS.</li>
+                        <li><strong>CDN و Edge Caching:</strong> کاهش تاخیر (Latency) و جذب ترافیک ناگهانی.</li>
+                    </ol>
+
+                    <h3>چک‌لیست امنیت حساب‌ها و سرور</h3>
+                    <ol>
+                        <li>احراز هویت دومرحله‌ای (2FA) مبتنی بر اپلیکیشن یا کلید سخت‌افزاری.</li>
+                        <li>محدود کردن دسترسی SSH، بستن پورت‌های اضافه و استفاده از فایروال.</li>
+                        <li>پشتیبان‌گیری خودکار و آزمایش دوره‌ای بازیابی (Backup Restore).</li>
+                    </ol>
+
+                    <blockquote>اصل کمترین امتیاز (Least Privilege): هیچ کاربر یا سرویس نباید دسترسی بیشتر از نیاز واقعی خود داشته باشد.</blockquote>
+                </div>
             </div>
         </div>
     </section>
@@ -909,77 +1034,75 @@
 
     <!-- بخش ارتباط با ما -->
     <section id="contact">
-    <div class="section-title">
-        <h2>ارتباط با ما</h2>
-        <p>سوال، پیشنهاد یا سفارش پروژه دارید؟ فرم زیر را پر کنید تا با شما تماس بگیریم.</p>
-    </div>
-
-    <div class="contact-wrapper">
-        <div class="contact-info">
-            <div class="info-item">
-                <i class="fas fa-globe"></i>
-                <div>
-                    <h4>وب‌سایت</h4>
-                    <p style="color: var(--text-muted); font-size: 0.95rem;">webnet20.ir</p>
-                </div>
-            </div>
-
-            <div class="info-item">
-                <i class="fas fa-envelope"></i>
-                <div>
-                    <h4>ایمیل</h4>
-                    <p style="color: var(--text-muted); font-size: 0.95rem;">info@webnet20.ir</p>
-                </div>
-            </div>
-
-            <div class="info-item">
-                <i class="fas fa-user-cog"></i>
-                <div>
-                    <h4>مدیریت</h4>
-                    <p style="color: var(--text-muted); font-size: 0.9rem;">فرخی (محقق و توسعه‌دهنده نرم‌افزار)</p>
-                </div>
-            </div>
+        <div class="section-title">
+            <h2>ارتباط با ما</h2>
+            <p>سوال، پیشنهاد یا سفارش پروژه دارید؟ فرم زیر را پر کنید تا با شما تماس بگیریم.</p>
         </div>
 
-        <form class="contact-form" id="contactForm">
-            <div class="form-group">
-                <input type="text" id="name" name="name"
-                placeholder="نام و نام خانوادگی" required>
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <div class="info-item">
+                    <i class="fas fa-globe"></i>
+                    <div>
+                        <h4>وب‌سایت</h4>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">webnet20.ir</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>ایمیل</h4>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">info@webnet20.ir</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-user-cog"></i>
+                    <div>
+                        <h4>مدیریت</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">فرخی (محقق و توسعه‌دهنده نرم‌افزار)</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="form-group">
-                <input type="email" id="email" name="email"
-                placeholder="آدرس ایمیل" required>
-            </div>
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <input type="text" id="name" name="name" placeholder="نام و نام خانوادگی" required>
+                </div>
 
-            <div class="form-group">
-                <textarea id="message" name="message" rows="4"
-                placeholder="پیام شما..." required></textarea>
-            </div>
+                <div class="form-group">
+                    <input type="email" id="email" name="email" placeholder="آدرس ایمیل" required>
+                </div>
 
-            <button type="submit" class="btn btn-primary">
-                ارسال پیام
-                <i class="fas fa-paper-plane" style="margin-right: 8px;"></i>
-            </button>
+                <div class="form-group">
+                    <textarea id="message" name="message" rows="4" placeholder="پیام شما..." required></textarea>
+                </div>
 
-            <div class="form-msg" id="formMsg" style="display:none;">
-                پیام شما با موفقیت ارسال شد!
-            </div>
-        </form>
-    </div>
-</section>
+                <button type="submit" class="btn btn-primary">
+                    ارسال پیام
+                    <i class="fas fa-paper-plane" style="margin-right: 8px;"></i>
+                </button>
+
+                <div class="form-msg" id="formMsg" style="display:none;">
+                    پیام شما با موفقیت ارسال شد!
+                </div>
+            </form>
+        </div>
+    </section>
 
     <!-- فوتر -->
     <footer>
-        <p>© ۲۰۲۶ تمامی حقوق برای وب‌سایت <strong>webnet20.ir</strong> محفوظ است.</p>
+        <p>© ۲۰۲۷ تمامی حقوق برای وب‌سایت <strong>webnet20.ir</strong> محفوظ است.</p>
         <div class="socials">
-            <a href="#"><i class="fab fa-telegram"></i></a>
-            <a href="#"><i class="fab fa-instagram"></i></a>
-            <a href="#"><i class="fab fa-github"></i></a>
-            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#" aria-label="تلگرام"><i class="fab fa-telegram"></i></a>
+            <a href="https://www.instagram.com/farrokhia442019/" target="_blank" rel="noopener noreferrer" class="instagram-link" aria-label="اینستاگرام farrokhia442019"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="گیت‌هاب"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="لینکدین"><i class="fab fa-linkedin"></i></a>
         </div>
     </footer>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script>
         // 1. منوی همبرگری (کشویی)
         const menuToggle = document.getElementById('menuToggle');
@@ -1070,50 +1193,107 @@
 
         setInterval(() => changeSlide(1), 6000);
 
-        // 5. فرم ارتباط با ما
-        // 5. ارسال واقعی پیام فرم تماس با EmailJS
-const contactForm = document.getElementById('contactForm');
-const formMsg = document.getElementById('formMsg');
+        // 5. باز و بسته شدن تک‌بازه (Exclusive Accordion) برای سه بخش تخصصی
+        function setTopicPanelState(panelId, isOpen) {
+            const panel = document.getElementById(panelId);
+            if (!panel) return;
 
-contactForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
+            if (isOpen) {
+                panel.removeAttribute('hidden');
+            } else {
+                panel.setAttribute('hidden', '');
+            }
 
-    const submitBtn = contactForm.querySelector('button[type="submit"]');
-    submitBtn.disabled = true;
-    submitBtn.innerText = 'در حال ارسال...';
-    formMsg.style.display = 'none';
+            document.querySelectorAll(`[data-target="${panelId}"]`).forEach(ctrl => {
+                ctrl.setAttribute('aria-expanded', String(isOpen));
+                if (ctrl.classList.contains('topic-toggle-btn')) {
+                    const labelEl = ctrl.querySelector('span:first-child');
+                    const iconEl = ctrl.querySelector('.topic-toggle-icon');
+                    if (labelEl) {
+                        labelEl.textContent = isOpen ? ctrl.dataset.openLabel : ctrl.dataset.closedLabel;
+                    }
+                    if (iconEl) {
+                        iconEl.textContent = isOpen ? '−' : '+';
+                    }
+                }
+            });
+        }
 
-    const templateParams = {
-        name: document.getElementById('name').value,
-        email: document.getElementById('email').value,
-        message: document.getElementById('message').value,
-        time: new Date().toLocaleString('fa-IR')
-    };
+        function toggleTopicPanel(panelId) {
+            const targetPanel = document.getElementById(panelId);
+            if (!targetPanel) return;
 
-    try {
-        await emailjs.send(
-            'service_ztdfrpl',
-            'template_w42z3ft',
-            templateParams,
-            'BApZ8T2A_wqF-FhHO'
-        );
+            const isOpening = targetPanel.hasAttribute('hidden');
 
-        formMsg.innerText = 'پیام شما با موفقیت ارسال شد!';
-        formMsg.style.display = 'block';
-        formMsg.style.color = 'green';
-        contactForm.reset();
+            // بستن سایر بخش‌ها هنگام باز کردن یک بخش جدید
+            if (isOpening) {
+                document.querySelectorAll('.topic-panel').forEach(panel => {
+                    if (panel.id !== panelId) {
+                        setTopicPanelState(panel.id, false);
+                    }
+                });
+            }
 
-    } catch (error) {
-        console.error('EmailJS Error:', error);
-        formMsg.innerText = 'ارسال پیام ناموفق بود. دوباره تلاش کنید.';
-        formMsg.style.display = 'block';
-        formMsg.style.color = 'red';
+            setTopicPanelState(panelId, isOpening);
+        }
 
-    } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerText = 'ارسال پیام';
-    }
-});
+        document.querySelectorAll('.topic-toggle-btn').forEach(btn => {
+            btn.addEventListener('click', () => toggleTopicPanel(btn.dataset.target));
+        });
+
+        document.querySelectorAll('.topic-heading-trigger').forEach(heading => {
+            heading.addEventListener('click', () => toggleTopicPanel(heading.dataset.target));
+            heading.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleTopicPanel(heading.dataset.target);
+                }
+            });
+        });
+
+        // 6. ارسال واقعی پیام فرم تماس با EmailJS
+        const contactForm = document.getElementById('contactForm');
+        const formMsg = document.getElementById('formMsg');
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'در حال ارسال...';
+            formMsg.style.display = 'none';
+
+            const templateParams = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                message: document.getElementById('message').value,
+                time: new Date().toLocaleString('fa-IR')
+            };
+
+            try {
+                await emailjs.send(
+                    'service_ztdfrpl',
+                    'template_w42z3ft',
+                    templateParams,
+                    'BApZ8T2A_wqF-FhHO'
+                );
+
+                formMsg.innerText = 'پیام شما با موفقیت ارسال شد!';
+                formMsg.style.display = 'block';
+                formMsg.style.color = '#10b981';
+                contactForm.reset();
+
+            } catch (error) {
+                console.error('EmailJS Error:', error);
+                formMsg.innerText = 'ارسال پیام ناموفق بود. دوباره تلاش کنید.';
+                formMsg.style.display = 'block';
+                formMsg.style.color = '#ef4444';
+
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'ارسال پیام <i class="fas fa-paper-plane" style="margin-right: 8px;"></i>';
+            }
+        });
     </script>
 
 </body>
